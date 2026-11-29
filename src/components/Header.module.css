@@ -720,3 +720,55 @@
 .header.lightBg .hamburgerLine {
     background-color: var(--secondary);
 }
+
+/* Slim Editorial Header Mode */
+.header.slim {
+    padding: 12px 0;
+}
+
+.header.slim .logoSvg {
+    width: 140px;
+    height: 40px;
+}
+
+.header.slim .navPill {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    padding: 2px 0;
+    gap: 4px;
+}
+
+.header.slim .navLink {
+    font-weight: 500;
+    font-size: 0.84rem;
+    padding: 8px 14px;
+    letter-spacing: 0.02em;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.header.slim .navLink:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.header.slim .langBtnContainer {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border: none;
+    padding: 6px 8px;
+}
+
+@media (max-width: 768px) {
+    .header.slim {
+        padding-top: max(10px, env(safe-area-inset-top, 10px));
+        padding-bottom: 10px;
+    }
+
+    .header.slim .logoSvg {
+        width: 132px;
+        height: 38px;
+    }
+}

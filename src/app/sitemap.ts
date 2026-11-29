@@ -16,6 +16,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         '/tours',
         '/transfers',
         '/private-driver-marrakech',
+        '/marrakech-to-merzouga-luxury-desert-trip',
         '/private-driver-casablanca',
         '/private-driver-fes',
         '/private-driver-tangier',

@@ -10,9 +10,10 @@ import styles from './Header.module.css';
 
 interface HeaderProps {
     lightBg?: boolean;
+    slim?: boolean;
 }
 
-export default function Header({ lightBg = false }: HeaderProps) {
+export default function Header({ lightBg = false, slim = false }: HeaderProps) {
     const pathname = usePathname();
     const router = useRouter();
     const { language, t } = useLanguage();
@@ -129,7 +130,7 @@ export default function Header({ lightBg = false }: HeaderProps) {
     const isMoreActive = moreNavItems.some((item) => isActive(item.path));
 
     return (
-        <header className={`${styles.header} ${isMenuOpen ? styles.headerActive : ''} ${lightBg ? styles.lightBg : ''}`}>
+        <header className={`${styles.header} ${isMenuOpen ? styles.headerActive : ''} ${lightBg ? styles.lightBg : ''} ${slim ? styles.slim : ''}`}>
             <div className={`container ${styles.navInner}`}>
                 <Link href={getPath('/')} prefetch={false} className={styles.logo} aria-label="Mdina Tours Homepage">
                     <svg viewBox="0 0 280 80" width="180" height="50" className={styles.logoSvg}>

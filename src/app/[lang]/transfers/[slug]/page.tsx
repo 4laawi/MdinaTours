@@ -297,6 +297,33 @@ export default async function TransferLandingPage({ params }: { params: Promise<
                 {/* Whats Included / What's Covered Section */}
                 <TransferWhatsIncluded language={language} local={local} />
 
+                {(trans.slug === 'marrakech-airport-transfer' || trans.slug === 'fes-to-merzouga-transfer') && (language === 'en' || language === 'fr') && (
+                    <section style={{ padding: '28px 20px', backgroundColor: 'var(--bg-color)' }}>
+                        <div style={{ maxWidth: '1000px', margin: '0 auto', backgroundColor: '#ffffff', border: '1px solid var(--border)', borderRadius: '12px', padding: '20px 24px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px' }}>
+                            <div>
+                                <p style={{ margin: 0, fontWeight: 700, color: 'var(--secondary)', fontSize: '1rem' }}>
+                                    {isEn
+                                        ? 'Planning the desert crossing from Marrakech?'
+                                        : 'Vous prévoyez la traversée vers le désert depuis Marrakech ?'}
+                                </p>
+                                <p style={{ margin: '4px 0 0 0', color: 'var(--text)', fontSize: '0.92rem' }}>
+                                    {isEn
+                                        ? 'See our route via Aït Benhaddou, Skoura, and Dadès Gorges to Erg Chebbi in Merzouga.'
+                                        : 'Découvrez notre itinéraire via Aït Benhaddou, Skoura et les Dadès Gorges jusqu’à Erg Chebbi à Merzouga.'}
+                                </p>
+                            </div>
+                            <Link
+                                href={getPath('/marrakech-to-merzouga-luxury-desert-trip')}
+                                style={{ color: 'var(--primary-hover)', fontWeight: 700, textDecoration: 'underline', fontSize: '0.95rem' }}
+                            >
+                                {isEn
+                                    ? 'Marrakech to Merzouga Luxury Desert Trip'
+                                    : 'Voyage Désert de Luxe Marrakech à Merzouga'}
+                            </Link>
+                        </div>
+                    </section>
+                )}
+
                 {/* Other Top Transfer Routes Section */}
                 <TransferOtherRoutes language={language} currentSlug={trans.slug} />
 

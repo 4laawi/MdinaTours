@@ -131,6 +131,12 @@
     transform: translateY(-5px);
 }
 
+@media (min-width: 769px) {
+    .whatsappFloat.mobileOnly {
+        display: none;
+    }
+}
+
 @media (max-width: 768px) {
     .whatsappFloat {
         left: auto !important;

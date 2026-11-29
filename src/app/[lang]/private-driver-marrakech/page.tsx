@@ -751,6 +751,10 @@ export default async function PrivateDriverMarrakechPage({ params }: { params: P
                                 <Link href={getPath('/car-with-driver-morocco-8-days')} style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>
                                     {isEn ? "8-Day Chauffeur Package" : "Forfait Chauffeur 8 Jours"}
                                 </Link>
+                                <span>|</span>
+                                <Link href={getPath('/marrakech-to-merzouga-luxury-desert-trip')} style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>
+                                    {isEn ? "Marrakech to Merzouga Luxury Desert Trip" : "Voyage Désert Marrakech à Merzouga"}
+                                </Link>
                             </div>
                     </div>
                 </section>

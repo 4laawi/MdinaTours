@@ -6,7 +6,7 @@ import { MDINA_SOCIAL_LINKS } from "@/lib/seo";
 import TrackedWhatsAppLink from "./TrackedWhatsAppLink";
 import CookieConsentRevokeLink from "./CookieConsentRevokeLink";
 
-export default function Footer({ lang = 'en' }: { lang?: Language }) {
+export default function Footer({ lang = 'en', waveFill }: { lang?: Language; waveFill?: string }) {
     const language = lang;
     const t = (key: string) => {
         const langSection = translations[language] || translations['en'];
@@ -26,6 +26,7 @@ export default function Footer({ lang = 'en' }: { lang?: Language }) {
                     xmlns="http://www.w3.org/2000/svg"
                     viewBox="0 0 2600 131.1"
                     preserveAspectRatio="none"
+                    style={waveFill ? { fill: waveFill } : undefined}
                 >
                     <path d="M0 0L2600 0 2600 69.1 0 0z" />
                     <path
