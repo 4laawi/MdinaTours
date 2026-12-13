@@ -1,5 +1,5 @@
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
-import { getAlternates } from '@/lib/seo';
+import { getAlternates, SCHEMA_ORGANIZATION_ID } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingElements from '@/components/FloatingElements';
@@ -187,8 +187,9 @@ export default async function PrivateDriverPage({ params }: { params: Promise<{ 
 
     const localBusinessJsonLd = {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": isEn ? "Mdina Tours - Private Driver Morocco" : "Mdina Tours - Chauffeur Privé Maroc",
+        "@type": "TravelAgency",
+        "@id": SCHEMA_ORGANIZATION_ID,
+        "name": "Mdina Tours",
         "description": isEn
             ? "Book a professional private driver in Morocco with Mdina Tours. Comfort, safety, and reliability."
             : "Louez un véhicule avec chauffeur privé au Maroc avec Mdina Tours. Confort, sécurité, et fiabilité.",

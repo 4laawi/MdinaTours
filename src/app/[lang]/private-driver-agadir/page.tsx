@@ -1,5 +1,5 @@
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
-import { getAlternates, SCHEMA_BRAND, SCHEMA_RETURN_POLICY, SCHEMA_SHIPPING_DETAILS } from '@/lib/seo';
+import { getAlternates, SCHEMA_BRAND, SCHEMA_RETURN_POLICY, SCHEMA_SHIPPING_DETAILS, SCHEMA_ORGANIZATION_ID } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingElements from '@/components/FloatingElements';
@@ -249,16 +249,7 @@ export default async function PrivateDriverAgadirPage({ params }: { params: Prom
         "url": `https://mdinatours.com/${language}/private-driver-agadir`,
         "brand": SCHEMA_BRAND,
         "provider": {
-            "@type": "LocalBusiness",
-            "name": "Mdina Tours",
-            "image": "https://mdinatours.com/img2/agadir-airport.webp",
-            "telephone": "+212724114775",
-            "priceRange": "$$",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Agadir",
-                "addressCountry": "MA"
-            }
+            "@id": SCHEMA_ORGANIZATION_ID
         },
         "areaServed": {
             "@type": "AdministrativeArea",

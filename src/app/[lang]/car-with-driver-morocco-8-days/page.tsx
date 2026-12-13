@@ -1,5 +1,5 @@
 import TrackedWhatsAppLink from "@/components/TrackedWhatsAppLink";
-import { getAlternates, SCHEMA_BRAND, SCHEMA_RETURN_POLICY, SCHEMA_SHIPPING_DETAILS } from '@/lib/seo';
+import { getAlternates, SCHEMA_BRAND, SCHEMA_RETURN_POLICY, SCHEMA_SHIPPING_DETAILS, SCHEMA_ORGANIZATION_ID } from '@/lib/seo';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import PageBanner from '@/components/PageBanner';
@@ -384,16 +384,7 @@ export default async function CarWithDriver8DaysPage({ params }: { params: Promi
             "shippingDetails": SCHEMA_SHIPPING_DETAILS
         })),
         "provider": {
-            "@type": "LocalBusiness",
-            "name": "Mdina Tours",
-            "image": "https://mdinatours.com/img/Morocco-trip-tour-hero01.webp",
-            "telephone": "+212724114775",
-            "priceRange": "$$",
-            "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Rabat",
-                "addressCountry": "MA"
-            }
+            "@id": SCHEMA_ORGANIZATION_ID
         }
     };
 

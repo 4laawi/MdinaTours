@@ -2,9 +2,7 @@ import {
     getAlternates,
     SCHEMA_SAME_AS,
     SCHEMA_ORGANIZATION_ID,
-    SCHEMA_KNOWS_LANGUAGE,
-    SCHEMA_AREA_SERVED,
-    SCHEMA_OFFER_CATALOG
+    SCHEMA_KNOWS_LANGUAGE
 } from '@/lib/seo';
 import type { Metadata, Viewport } from 'next';
 import { Outfit, Cormorant_Garamond, Inter, Great_Vibes } from 'next/font/google';
@@ -126,7 +124,7 @@ export default async function LocaleLayout({
 
     const jsonLd = {
         "@context": "https://schema.org",
-        "@type": ["TravelAgency", "TaxiService"],
+        "@type": "TravelAgency",
         "@id": SCHEMA_ORGANIZATION_ID,
         "name": "Mdina Tours",
         "alternateName": ["Mdina Tours Morocco", "MdinaTours"],
@@ -140,8 +138,10 @@ export default async function LocaleLayout({
         "currenciesAccepted": "EUR, USD, MAD",
         "paymentAccepted": "Cash, Credit Card, Bank Transfer",
         "knowsLanguage": SCHEMA_KNOWS_LANGUAGE,
-        "areaServed": SCHEMA_AREA_SERVED,
-        "hasOfferCatalog": SCHEMA_OFFER_CATALOG,
+        "areaServed": {
+            "@type": "Country",
+            "name": "Morocco"
+        },
         "sameAs": SCHEMA_SAME_AS,
         "address": {
             "@type": "PostalAddress",
