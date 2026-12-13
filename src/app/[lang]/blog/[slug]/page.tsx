@@ -13,6 +13,7 @@ import { translations, Language } from '@/lib/translations';
 import { notFound } from 'next/navigation';
 import { transfersData } from '@/lib/transfersData';
 import { getProgrammaticPost, programmaticSlugs, getRouteInfo, getAirportInfo } from '@/lib/programmaticSeo';
+import { SCHEMA_AUTHOR } from '@/lib/seo';
 
 export const revalidate = 86400;
 
@@ -734,11 +735,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
         "image": `https://mdinatours.com${image}`,
         "datePublished": isoPublishedDate,
         "dateModified": isoPublishedDate,
-        "author": {
-            "@type": "Organization",
-            "name": "Mdina Tours",
-            "url": language === 'en' ? "https://mdinatours.com/" : `https://mdinatours.com/${language}`
-        },
+        "author": SCHEMA_AUTHOR,
         "publisher": {
             "@type": "Organization",
             "name": "Mdina Tours",
@@ -856,7 +853,12 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
                             <div className={styles.meta}>
                                 <span className={styles.date}>{date}</span>
                                 <span className={styles.dot}>•</span>
-                                <span className={styles.author}>By Mdina Tours</span>
+                                <span className={styles.author}>
+                                    {isEn ? "By" : language === 'fr' ? "Par" : "Por"}{' '}
+                                    <Link href={getPath('/about')}>Ali Taghi</Link>
+                                    {', '}
+                                    {isEn ? "Founder" : language === 'fr' ? "Fondateur" : "Fundador"}
+                                </span>
                                 <span className={styles.dot}>•</span>
                                 <span className={styles.tag}>{category}</span>
                             </div>

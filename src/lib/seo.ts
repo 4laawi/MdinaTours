@@ -231,6 +231,19 @@ export const SCHEMA_PROVIDER = {
     }
 };
 
+// Blog author: the founder as a Person, linked to the organization.
+// Credentials are intentionally not included until supplied by the business.
+export const SCHEMA_AUTHOR_ID = 'https://mdinatours.com/#ali-taghi';
+
+export const SCHEMA_AUTHOR = {
+    "@type": "Person",
+    "@id": SCHEMA_AUTHOR_ID,
+    "name": "Ali Taghi",
+    "jobTitle": "Founder",
+    "worksFor": { "@id": SCHEMA_ORGANIZATION_ID },
+    "url": "https://mdinatours.com/en/about"
+};
+
 export const SCHEMA_OFFER_CATALOG = {
     "@type": "OfferCatalog",
     "name": "Mdina Tours Transport Services",
