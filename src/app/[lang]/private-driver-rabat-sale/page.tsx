@@ -33,17 +33,17 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
     const isEn = lang === 'en';
 
     const title = isEn
-        ? 'Private Driver Salé – Professional Chauffeur Service | Mdina Tours'
-        : 'Chauffeur Privé Salé – Voiture avec Chauffeur au Maroc | Mdina Tours';
+        ? 'Private Driver in Salé (سلا) near Rabat | Mdina Tours'
+        : 'Chauffeur privé à Salé (سلا), près de Rabat | Mdina Tours';
     const description = isEn
-        ? 'Book a professional private driver in Salé. Premium vehicles with English-speaking local chauffeurs (Dispo Chauffeur) for corporate events, city tours, and airport transfers.'
-        : 'Louez un véhicule avec chauffeur privé à Salé. Chauffeurs professionnels bilingues (Disposition Chauffeur) pour vos réunions d\'affaires et excursions.';
-    const url = `https://mdinatours.com/${lang}/private-driver-sale`;
+        ? 'Private driver in Salé, across the river from Rabat. Rabat-Salé Airport pickups, day trips and hourly hire with a local chauffeur. Get a quote.'
+        : 'Chauffeur privé à Salé, en face de Rabat : accueil à l’aéroport Rabat-Salé, excursions et mise à disposition à l’heure. Demandez votre devis.';
+    const url = `https://mdinatours.com/${lang}/private-driver-rabat-sale`;
 
     return {
         title,
         description,
-        alternates: getAlternates(lang, '/private-driver-sale'),
+        alternates: getAlternates(lang, '/private-driver-rabat-sale'),
         openGraph: {
             title,
             description,
@@ -246,7 +246,7 @@ export default async function PrivateDriverSalePage({ params }: { params: Promis
         "name": isEn ? "Professional Private Driver & Chauffeur Service Salé" : "Service de Chauffeur Privé et Disposition Salé",
         "description": textSale.subtitle,
         "image": "https://mdinatours.com/img2/rabat-hassan-tour.jpg",
-        "url": `https://mdinatours.com/${language}/private-driver-sale`,
+        "url": `https://mdinatours.com/${language}/private-driver-rabat-sale`,
         "brand": SCHEMA_BRAND,
         "provider": {
             "@id": SCHEMA_ORGANIZATION_ID
@@ -263,7 +263,7 @@ export default async function PrivateDriverSalePage({ params }: { params: Promis
             "availability": "https://schema.org/InStock",
             "validFrom": `${new Date().getFullYear()}-01-01`,
             "priceValidUntil": `${new Date().getFullYear() + 1}-12-31`,
-            "url": `https://mdinatours.com/${language}/private-driver-sale`,
+            "url": `https://mdinatours.com/${language}/private-driver-rabat-sale`,
             "hasMerchantReturnPolicy": SCHEMA_RETURN_POLICY,
             "shippingDetails": SCHEMA_SHIPPING_DETAILS
         }))
@@ -289,7 +289,7 @@ export default async function PrivateDriverSalePage({ params }: { params: Promis
                 "@type": "ListItem",
                 "position": 3,
                 "name": "Salé",
-                "item": `https://mdinatours.com/${language}/private-driver-sale`
+                "item": `https://mdinatours.com/${language}/private-driver-rabat-sale`
             }
         ]
     };

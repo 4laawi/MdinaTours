@@ -87,6 +87,12 @@ const nextConfig: NextConfig = {
         destination: "/:lang/private-driver-morocco",
         statusCode: 301,
       },
+      // "private-driver-sale" read as "for sale" in English; the Salé page now lives at private-driver-rabat-sale
+      {
+        source: "/:lang(en|fr|es)/private-driver-sale",
+        destination: "/:lang/private-driver-rabat-sale",
+        statusCode: 301,
+      },
       // Consolidate transfer URLs missing -transfer suffix to canonical -transfer URLs
       {
         source: "/:lang(en|fr|es)/transfers/:slug((?!.*-transfer$).*)",

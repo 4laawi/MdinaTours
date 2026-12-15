@@ -57,7 +57,7 @@ async function main() {
         '/en/private-driver-fes',
         '/en/private-driver-agadir',
         '/en/private-driver-chefchaouen',
-        '/en/private-driver-sale',
+        '/en/private-driver-rabat-sale',
         '/en/chauffeur-dispo-morocco',
         '/en/car-with-driver-morocco-8-days'
     ];

@@ -632,7 +632,7 @@ export default async function PrivateDriverRabatPage({ params }: { params: Promi
                                 {isEn ? "Morocco (National)" : "Maroc (National)"}
                             </Link>
                             <span>|</span>
-                            <Link href={getPath('/private-driver-sale')} style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>
+                            <Link href={getPath('/private-driver-rabat-sale')} style={{ color: 'var(--primary)', fontWeight: 600, textDecoration: 'underline' }}>
                                 {isEn ? "Salé dispo" : "Salé dispo"}
                             </Link>
                             <span>|</span>

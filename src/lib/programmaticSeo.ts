@@ -136,7 +136,47 @@ export function getAirportInfo(slug: string) {
     };
 }
 
+// Hand-written title tags and meta descriptions for posts that rank on page one
+// but get few clicks (Search Console, Sep-Dec 2026). Keyed by "lang:slug".
+// Only the <title> and meta description change; the on-page H1 stays as it is.
+const seoOverrides: Record<string, { seoTitle: string; seoDesc: string }> = {
+    "en:how-to-get-from-rabat-to-chefchaouen": {
+        seoTitle: "Rabat to Chefchaouen: No Train, So Bus or Car? | Mdina Tours",
+        seoDesc: "There is no train from Rabat to Chefchaouen. Compare the CTM bus (5h, 160 MAD) with a private car (4h, €249) on the 250 km road and pick yours."
+    },
+    "fr:how-to-get-from-rabat-to-chefchaouen": {
+        seoTitle: "Rabat Chefchaouen sans train : bus ou voiture | Mdina Tours",
+        seoDesc: "Aucun train ne relie Rabat à Chefchaouen. Comparez le car CTM (5 h, 160 MAD) et la voiture avec chauffeur (4 h, 249 €) sur 250 km. Faites votre choix."
+    },
+    "en:how-to-get-from-rabat-to-marrakech": {
+        seoTitle: "Rabat to Marrakech: Train or Private Driver? | Mdina Tours",
+        seoDesc: "Rabat to Marrakech is 325 km. Compare the ONCF train (€12 to €35 a seat) with a door-to-door private driver (€245 per van) and plan your trip."
+    },
+    "fr:how-to-get-from-rabat-to-marrakech": {
+        seoTitle: "Rabat Marrakech : train ou chauffeur privé ? | Mdina Tours",
+        seoDesc: "Rabat Marrakech : 325 km. Comparez le train ONCF (12 à 35 € la place) et le chauffeur privé porte-à-porte (245 € le van) et choisissez votre trajet."
+    },
+    "fr:how-to-get-from-rabat-to-fes": {
+        seoTitle: "Rabat Fès : train ou chauffeur privé ? (2026) | Mdina Tours",
+        seoDesc: "Rabat Fès : 200 km. Comparez le train ONCF (12 à 35 € la place) et le chauffeur privé porte-à-porte (165 € le van), avec durées et conseils pratiques."
+    },
+    "fr:how-to-get-from-marrakech-to-agadir": {
+        seoTitle: "Marrakech Agadir sans train : bus ou voiture ? | Mdina Tours",
+        seoDesc: "Pas de train entre Marrakech et Agadir. Comparez l’autocar CTM ou Supratours et le chauffeur privé (3 h, 185 € le van) sur 250 km. Faites votre choix."
+    },
+    "en:morocco-itinerary-14-days": {
+        seoTitle: "14-Day Morocco Itinerary: Day-by-Day Route | Mdina Tours",
+        seoDesc: "A 14-day Morocco itinerary, day by day: Rabat, Chefchaouen, Fes, the Sahara at Merzouga, Dades Gorges, Marrakech and Essaouira. Plan your route."
+    }
+};
+
 export function getProgrammaticPost(slug: string, lang: string): ProgrammaticPost | null {
+    const post = buildProgrammaticPost(slug, lang);
+    const override = seoOverrides[`${lang}:${slug}`];
+    return post && override ? { ...post, ...override } : post;
+}
+
+function buildProgrammaticPost(slug: string, lang: string): ProgrammaticPost | null {
     const isEn = lang === 'en';
 
     // 1. ROUTE GUIDES: "how-to-get-from-[c1]-to-[c2]"

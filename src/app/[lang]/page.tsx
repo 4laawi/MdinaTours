@@ -33,17 +33,17 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
     const { lang } = await params;
 
-    let title = 'Mdina Tours | Morocco Private Driver, Airport Transfers & Custom Tours';
-    let description = 'Official Mdina Tours: Premium private chauffeurs, airport shuttles, and intercity travel across Morocco. Fixed upfront rates, flight delay tracking, and English-speaking drivers.';
+    let title = 'Morocco Private Driver & Airport Transfers | Mdina Tours';
+    let description = 'Private driver in Morocco at a fixed price, with flight tracking and English-speaking chauffeurs. Airport pickups, city rides and tours. Get a quote.';
     let ogLocale = 'en_US';
 
     if (lang === 'fr') {
-        title = 'Mdina Tours | Chauffeur Privé, Transferts Aéroport & Circuits au Maroc';
-        description = 'Mdina Tours : Chauffeurs privés, transferts aéroportuaires et transport intervilles au Maroc. Prix fixes garantis, suivi de vol et service haut de gamme.';
+        title = 'Chauffeur privé Maroc et transfert aéroport | Mdina Tours';
+        description = 'Chauffeur privé au Maroc à prix fixe : transferts aéroport, trajets entre villes et circuits, avec suivi de vol. Demandez votre devis sur WhatsApp.';
         ogLocale = 'fr_FR';
     } else if (lang === 'es') {
-        title = 'Mdina Tours | Chófer Privado, Traslados de Aeropuerto y Rutas en Marruecos';
-        description = 'Mdina Tours: Chóferes privados profesionales, traslados de aeropuerto y viajes interurbanos en Marruecos. Tarifas fijas transparentes y atención personalizada.';
+        title = 'Chófer privado en Marruecos y traslados | Mdina Tours';
+        description = 'Chófer privado en Marruecos a precio fijo: traslados al aeropuerto, viajes entre ciudades y circuitos, con seguimiento de vuelo. Pida su presupuesto.';
         ogLocale = 'es_ES';
     }
 
