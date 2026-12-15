@@ -1,6 +1,8 @@
 // Programmatic SEO Content Engine for Mdina Tours
 // Generates search-optimized, rich travel guides (1500+ words) dynamically.
 
+import { cityGuidesEn, cityGuidesFr } from './cityGuidesContent';
+
 export interface ProgrammaticFAQ {
     q: string;
     a: string;
@@ -1209,6 +1211,27 @@ export function getProgrammaticPost(slug: string, lang: string): ProgrammaticPos
         if (!c) return null;
 
         const cityName = isEn ? c.en : c.fr;
+        const guideImage = cityKey === "marrakech" ? "/a-mdiinatours/marrakech-airport-transfer.webp" : cityKey === "chefchaouen" ? "/a-mdiinatours/tangier-to-chefchaouen-private-driver-van.webp" : cityKey === "rabat" ? "/img2/rabat-hassan-tour.jpg" : cityKey === "casablanca" ? "/img3/casablanca-mosque-tour-private-driver-trasnportation.webp" : cityKey === "fes" ? "/a-mdiinatours/chauffeur-costume-mercedes-noires.webp" : cityKey === "tangier" ? "/img2/tangier_hero.webp" : cityKey === "agadir" ? "/img2/agadir-airport.webp" : cityKey === "merzouga" ? "/a-mdiinatours/FES-Merzouga-private-driver.webp" : "/Traditional.webp";
+
+        // Hand-written guide available for this city (English and French)
+        const written = (isEn ? cityGuidesEn : cityGuidesFr)[cityKey];
+        if (written) {
+            return {
+                slug,
+                title: written.title,
+                excerpt: written.seoDesc,
+                category: isEn ? "City Guides" : "Guides Villes",
+                date: written.date,
+                image: guideImage,
+                seoTitle: written.seoTitle,
+                seoDesc: written.seoDesc,
+                tableOfContents: written.sections.map(s => ({ id: s.id, text: s.title })),
+                sections: written.sections,
+                faqs: written.faqs,
+                relatedSlugs: written.relatedSlugs
+            };
+        }
+
         const title = isEn
             ? `The Ultimate ${cityName} Travel Guide: What to See & Do`
             : `Le Guide Complet de ${cityName} : Incontournables et Conseils`;
@@ -1255,7 +1278,7 @@ export function getProgrammaticPost(slug: string, lang: string): ProgrammaticPos
             slug, title, excerpt,
             category: isEn ? "City Guides" : "Guides Villes",
             date: "June 14, 2026",
-            image: cityKey === "marrakech" ? "/a-mdiinatours/marrakech-airport-transfer.webp" : cityKey === "chefchaouen" ? "/a-mdiinatours/tangier-to-chefchaouen-private-driver-van.webp" : cityKey === "rabat" ? "/img2/rabat-hassan-tour.jpg" : cityKey === "casablanca" ? "/img3/casablanca-mosque-tour-private-driver-trasnportation.webp" : cityKey === "fes" ? "/a-mdiinatours/chauffeur-costume-mercedes-noires.webp" : cityKey === "tangier" ? "/img2/tangier_hero.webp" : cityKey === "agadir" ? "/img2/agadir-airport.webp" : cityKey === "merzouga" ? "/a-mdiinatours/FES-Merzouga-private-driver.webp" : "/Traditional.webp",
+            image: guideImage,
             seoTitle: isEn ? `${title} | Mdina Tours` : `${title} | Mdina Tours`,
             seoDesc: excerpt,
             tableOfContents: sections.map(s => ({ id: s.id, text: s.title })),
@@ -1268,7 +1291,7 @@ export function getProgrammaticPost(slug: string, lang: string): ProgrammaticPos
                         : `Nous conseillons de prévoir au moins 1 à 2 jours pour s'imprégner de l'atmosphère et voir les principaux sites.`
                 }
             ],
-            relatedSlugs: [`rabat-travel-guide`, `casablanca-travel-guide`]
+            relatedSlugs: ["rabat-travel-guide", "casablanca-travel-guide", "marrakech-travel-guide"].filter(s => s !== slug).slice(0, 2)
         };
     }
 

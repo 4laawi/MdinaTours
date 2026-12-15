@@ -125,7 +125,9 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
         if (!d) return "2026-03-15";
         const parsed = Date.parse(d);
         if (!isNaN(parsed)) {
-            return new Date(parsed).toISOString().split('T')[0];
+            // Local date parts: toISOString() converts to UTC and can shift the day back by one
+            const dt = new Date(parsed);
+            return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
         }
         const parts = d.trim().split(/\s+/);
         if (parts.length === 2) {
@@ -710,7 +712,9 @@ export default async function BlogPostPage({ params }: { params: Promise<{ lang:
         if (!d) return "2026-03-15";
         const parsed = Date.parse(d);
         if (!isNaN(parsed)) {
-            return new Date(parsed).toISOString().split('T')[0];
+            // Local date parts: toISOString() converts to UTC and can shift the day back by one
+            const dt = new Date(parsed);
+            return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
         }
         const parts = d.trim().split(/\s+/);
         if (parts.length === 2) {

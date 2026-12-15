@@ -422,6 +422,51 @@
     color: #222;
 }
 
+/* Hand-written guide markup (rendered from HTML strings) */
+.sectionContent h3 {
+    font-size: 1.3rem;
+    color: #202f59;
+    font-weight: 700;
+    margin: 36px 0 12px 0;
+    line-height: 1.35;
+}
+
+.sectionContent a {
+    color: #a8541f;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.sectionContent ol,
+.sectionContent ul {
+    margin: 12px 0 20px 0;
+    padding-left: 22px;
+}
+
+.sectionContent li {
+    margin-bottom: 8px;
+    line-height: 1.7;
+}
+
+.sectionContent :global(.guide-facts) {
+    list-style: none;
+    padding: 14px 18px;
+    margin: 14px 0 8px 0;
+    background: #faf8f5;
+    border-left: 3px solid #e6b17e;
+    border-radius: 0 6px 6px 0;
+    font-size: 1rem;
+}
+
+.sectionContent :global(.guide-facts) li {
+    margin-bottom: 6px;
+}
+
+.sectionContent :global(.guide-facts) li:last-child {
+    margin-bottom: 0;
+}
+
 .tableScrollHint {
     display: none;
     font-size: 0.78rem;
