@@ -129,6 +129,8 @@ export const MDINA_SOCIAL_LINKS = {
 };
 
 export const SCHEMA_SAME_AS = [
+    // Google Business Profile (permanent Maps link built from the profile's CID)
+    'https://maps.google.com/?cid=7370419724805191166',
     'https://www.instagram.com/mdinatours/',
     'https://www.tiktok.com/@mdinatours',
     'https://www.linkedin.com/company/mdina-tours',
