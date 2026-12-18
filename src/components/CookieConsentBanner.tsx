@@ -2,9 +2,12 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import styles from './CookieConsentBanner.module.css';
 
 export default function CookieConsentBanner({ lang = 'en' }: { lang?: string }) {
+    // On the payment page the prompt would cover the card form. Consent stays denied until the visitor answers it elsewhere.
+    const isPayPage = /^\/(en|fr|es)\/pay\/?$/.test(usePathname() || '');
     const [isVisible, setIsVisible] = useState(false);
     const [showCustomModal, setShowCustomModal] = useState(false);
     const [preferences, setPreferences] = useState({ analytics: false, ads: false });
@@ -87,7 +90,7 @@ export default function CookieConsentBanner({ lang = 'en' }: { lang?: string }) 
     return (
         <>
             {/* 1. Silktide Style Compact Prompt */}
-            {isVisible && !showCustomModal && (
+            {isVisible && !isPayPage && !showCustomModal && (
                 <div className={styles.promptWrapper}>
                     <div className={styles.promptCard} role="region" aria-label="Cookie consent">
                         <div className={styles.promptHeader}>
