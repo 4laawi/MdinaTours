@@ -213,10 +213,15 @@
     background: #8c96ad;
     cursor: default;
 }
+.waiting {
+    margin: 12px 0 0;
+    font-size: 15px;
+}
 .accept {
     margin: 14px 0 0;
     font-size: 14px;
 }
+.waiting a,
 .accept a,
 .contact a {
     color: var(--navy);

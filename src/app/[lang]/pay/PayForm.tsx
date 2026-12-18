@@ -43,13 +43,15 @@ export default function PayForm(props: {
     locale: string;
     amountLabel: string;
     t: PayCopy;
-    successHref: string;
+    payHref: string;
+    statusUrl: string;
 }) {
     const { t } = props;
     const box = useRef<HTMLDivElement>(null);
     const el = useRef<YpElement | null>(null);
     const [ready, setReady] = useState(false);
     const [busy, setBusy] = useState(false);
+    const [waiting, setWaiting] = useState(false);
     const [error, setError] = useState('');
 
     useEffect(() => {
@@ -81,6 +83,32 @@ export default function PayForm(props: {
         };
     }, [props.token, props.publicKey, props.locale, t.loadError]);
 
+    // Coming back with the browser's Back button can revive this page as it was left, even if the link is now paid.
+    useEffect(() => {
+        const onShow = (e: PageTransitionEvent) => e.persisted && window.location.reload();
+        window.addEventListener('pageshow', onShow);
+        return () => window.removeEventListener('pageshow', onShow);
+    }, []);
+
+    // YouCan Pay's form doesn't notice when the bank window is closed or loses contact with this page,
+    // so ask the server what happened while we wait.
+    useEffect(() => {
+        if (!busy) return;
+        let failures = 0;
+        const hint = setTimeout(() => setWaiting(true), 6000);
+        const poll = setInterval(async () => {
+            const state = await fetch(props.statusUrl, { cache: 'no-store' }).then((r) => r.json()).then((j) => j.state).catch(() => null);
+            if (state === 'paid') window.location.replace(`${props.payHref}&status=success`);
+            // The form normally reports a failure itself, with the bank's reason. Give it time to.
+            else if (state === 'failed' && ++failures === 2) window.location.replace(`${props.payHref}&status=error`);
+        }, 4000);
+        return () => {
+            clearTimeout(hint);
+            clearInterval(poll);
+            setWaiting(false);
+        };
+    }, [busy, props.statusUrl, props.payHref]);
+
     async function pay() {
         if (!el.current) return;
         setBusy(true);
@@ -88,7 +116,7 @@ export default function PayForm(props: {
         const r = await el.current.confirm();
         if (r.status === 'succeeded') {
             // Same page the 3-D Secure redirect lands on, so the client always sees one thank-you screen.
-            window.location.assign(props.successHref);
+            window.location.replace(`${props.payHref}&status=success`);
             return;
         }
         setBusy(false);
@@ -109,6 +137,11 @@ export default function PayForm(props: {
             <button type="button" onClick={pay} disabled={!ready || busy} className={styles.button}>
                 {busy ? t.processing : `${t.pay} ${props.amountLabel}`}
             </button>
+            {waiting && (
+                <p role="status" className={styles.waiting}>
+                    {t.waiting} <a href={props.payHref}>{t.restart}</a>
+                </p>
+            )}
         </>
     );
 }
