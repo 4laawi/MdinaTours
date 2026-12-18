@@ -5,13 +5,12 @@ import type { PayCopy } from './copy';
 import styles from './Pay.module.css';
 
 interface YpElement {
-    mount(): Promise<void>;
-    confirm(): Promise<{ status: 'succeeded' | 'failed'; error?: { code: string; message: string } }>;
+    mount(): Promise<void>;    confirm(): Promise<{ status: 'succeeded' | 'failed'; error?: { code: string; message: string } }>;
     destroy(): void;
 }
 declare global {
     interface Window {
-        yp?: (key: string, opts?: { locale?: string }) => { elements(o: { token: string; container: string | HTMLElement }): YpElement };
+        yp?: (key: string, opts?: { locale?: string }) => { elements(o: { token: string; container: string | HTMLElement; appearance?: { variables?: Record<string, string>; rules?: string } }): YpElement };
     }
 }
 
@@ -37,7 +36,19 @@ export default function PayForm(props: {
         let cancelled = false;
         const start = () => {
             if (cancelled || !window.yp || !box.current) return;
-            el.current = window.yp(props.publicKey, { locale: props.locale }).elements({ token: props.token, container: box.current });
+            el.current = window.yp(props.publicKey, { locale: props.locale }).elements({
+                token: props.token,
+                container: box.current,
+                appearance: {
+                    variables: {
+                        primary: '#202f59',
+                        'primary-hover': '#121d39',
+                        radius: '10px',
+                        font: 'var(--font-outfit), Outfit, sans-serif',
+                    },
+                    rules: '[part="help"] { display: none; }',
+                },
+            });
             el.current.mount().then(() => !cancelled && setReady(true)).catch((e: unknown) => setError(String((e as Error)?.message || e)));
         };
         if (window.yp) start();
@@ -79,7 +90,8 @@ export default function PayForm(props: {
             </div>
 
             <div className={styles.summary}>
-                <div className={styles.row}><span>{t.merchant}</span><strong>{props.description || ''}</strong></div>
+                <div className={styles.merchant}>{t.merchant}</div>
+                {props.description && <div className={styles.desc}>{props.description}</div>}
                 <div className={styles.row}><span>{t.reference}</span><strong>{props.reference}</strong></div>
                 <div className={`${styles.row} ${styles.total}`}>
                     <span>{t.amount}</span>
@@ -93,6 +105,12 @@ export default function PayForm(props: {
             <button onClick={pay} disabled={!ready || busy} className={styles.button}>
                 {busy ? t.processing : `${t.pay} ${props.amountLabel}`}
             </button>
+
+            <div className={styles.brands} aria-label="Visa, Mastercard, 3-D Secure">
+                <span>VISA</span>
+                <span>Mastercard</span>
+                <span>3-D Secure</span>
+            </div>
 
             <div className={styles.secure}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" style={{ flex: 'none', marginTop: 2 }}>

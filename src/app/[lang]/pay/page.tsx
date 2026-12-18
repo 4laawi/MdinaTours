@@ -28,7 +28,7 @@ export default async function PayPage({
 
     const shell = (children: React.ReactNode) => (
         <>
-            <Header slim lightBg />
+            <Header lightBg />
             <main className={styles.page}>
                 <div className={styles.wrap}>
                     {children}
@@ -49,7 +49,8 @@ export default async function PayPage({
         );
     }
 
-    const amountLabel = `${(data.a / 100).toFixed(2)} ${data.c}`;
+    const numberLocale = l === 'fr' ? 'fr-FR' : l === 'es' ? 'es-ES' : 'en-US';
+    const amountLabel = `${new Intl.NumberFormat(numberLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true }).format(data.a / 100)} ${data.c}`;
     const home = l === 'en' ? '/' : `/${l}`;
 
     // Returned from card verification (3-D Secure) or after an in-page payment.
