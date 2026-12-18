@@ -62,19 +62,15 @@ export default function Header({ lightBg = false, slim = false }: HeaderProps) {
         const pathWithoutLang = '/' + segments.slice(2).join('/');
         const cleanPath = pathWithoutLang === '/' ? '' : pathWithoutLang;
 
-        // The payment page is available in all three languages and relies on its query string.
-        const isPayPage = cleanPath === '/pay';
-
-        if (newLang === 'es' && !isSpanishSupported(cleanPath) && !isPayPage) {
+        if (newLang === 'es' && !isSpanishSupported(cleanPath)) {
             router.push('/es');
             return;
         }
 
-        const query = isPayPage ? window.location.search : '';
         if (newLang === 'en') {
-            router.push(`/en${cleanPath}${query}`);
+            router.push(`/en${cleanPath}`);
         } else {
-            router.push(`/${newLang}${cleanPath}${query}`);
+            router.push(`/${newLang}${cleanPath}`);
         }
     };
 
