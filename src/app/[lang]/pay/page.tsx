@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getKeys, tokenize, verifyLink, type PaymentLinkData } from '@/lib/youcanpay';
+import { randomUUID } from 'crypto';
+import { getKeys, getLinkStatus, isExpired, linkId, tokenize, verifyLink, type PaymentLinkData } from '@/lib/youcanpay';
 import { payCopy, type PayCopy, type PayLang } from './copy';
 import PayForm from './PayForm';
+import PaymentCheck from './PaymentCheck';
 import TrustStrip from './TrustStrip';
 import styles from './Pay.module.css';
 
@@ -22,6 +24,14 @@ function formatAmount(data: PaymentLinkData, lang: PayLang) {
     return `${n.format(data.a / 100)}\u00a0${data.c}`;
 }
 
+function formatDate(date: Date, lang: PayLang) {
+    return new Intl.DateTimeFormat(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Casablanca' }).format(date);
+}
+
+function whatsappUrl(reference?: string) {
+    return `https://wa.me/212724114775${reference ? `?text=${encodeURIComponent(`Mdina Tours, ref. ${reference}: `)}` : ''}`;
+}
+
 function Logo() {
     return (
         <svg viewBox="18 14 140 52" width="140" height="52" aria-hidden="true">
@@ -35,15 +45,15 @@ function Logo() {
     );
 }
 
-function Shell({ lang, t, query, data, paid = false, children }: {
+function Shell({ lang, t, query, data, paid = false, paidAt, children }: {
     lang: PayLang;
     t: PayCopy;
     query: string;
     data: PaymentLinkData | null;
     paid?: boolean;
+    paidAt?: Date | null;
     children: React.ReactNode;
 }) {
-    const expiry = data && new Intl.DateTimeFormat(LOCALES[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Africa/Casablanca' }).format(new Date(data.e * 1000));
     const title = data?.d || t.fallbackTitle;
 
     return (
@@ -62,7 +72,8 @@ function Shell({ lang, t, query, data, paid = false, children }: {
                             </p>
                             <dl className={styles.facts}>
                                 <div><dt>{t.reference}</dt><dd>{data.r}</dd></div>
-                                {!paid && <div><dt>{t.validUntil}</dt><dd>{expiry}</dd></div>}
+                                {!paid && <div><dt>{t.validUntil}</dt><dd>{formatDate(new Date(data.e * 1000), lang)}</dd></div>}
+                                {paidAt && <div><dt>{t.paidOn}</dt><dd>{formatDate(paidAt, lang)}</dd></div>}
                             </dl>
                         </div>
                     )}
@@ -85,7 +96,7 @@ function Shell({ lang, t, query, data, paid = false, children }: {
                     <footer className={styles.footer}>
                         <p>{t.support}</p>
                         <ul className={styles.contact}>
-                            <li><a href="https://wa.me/212724114775">WhatsApp +212 724 114 775</a></li>
+                            <li><a href={whatsappUrl(data?.r)}>WhatsApp +212 724 114 775</a></li>
                             <li><a href="mailto:booking@mdinatours.com">booking@mdinatours.com</a></li>
                         </ul>
                         <ul className={styles.legal}>
@@ -107,7 +118,10 @@ export default async function PayPage({
     searchParams: Promise<{ d?: string; s?: string; status?: string }>;
 }) {
     const { lang } = await params;
-    const { d, s, status } = await searchParams;
+    const { d: rawD, s: rawS, status } = await searchParams;
+    // A link copied from a terminal or an email can pick up line breaks.
+    const d = typeof rawD === 'string' ? rawD.replace(/\s+/g, '') : undefined;
+    const s = typeof rawS === 'string' ? rawS.replace(/\s+/g, '') : undefined;
     const l: PayLang = lang === 'fr' || lang === 'es' ? lang : 'en';
     const t = payCopy[l];
 
@@ -117,17 +131,31 @@ export default async function PayPage({
             <Shell lang={l} t={t} query="" data={null}>
                 <h1 className={styles.title}>{t.invalidTitle}</h1>
                 <p className={styles.text}>{t.invalidBody}</p>
-                <a href="https://wa.me/212724114775" className={styles.button}>{t.whatsapp}</a>
+                <a href={whatsappUrl()} className={styles.button}>{t.whatsapp}</a>
             </Shell>
         );
     }
 
     const linkQuery = `?d=${d}&s=${s}`;
+    const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://mdinatours.com';
+    const back = `${origin}/${l}/pay${linkQuery}`;
+    const { publicKey, sandbox } = getKeys();
+    const expired = isExpired(data);
 
-    // Returned from card verification (3-D Secure) or after an in-page payment.
-    if (status === 'success') {
+    // Fresh token on every visit, so an old link never fails because a token expired.
+    const attempt = randomUUID();
+    const startPayment = () =>
+        tokenize(data, { link: linkId(d!), attempt, title: data.d || '', lang: l }, `${back}&status=success`, `${back}&status=error`).catch((err) => {
+            console.error('[youcanpay] tokenize error', err);
+            return null;
+        });
+    const [link, payment] = await Promise.all([getLinkStatus(data, d!), status || expired ? null : startPayment()]);
+
+    // YouCan Pay's record decides this, not the address: a paid link always shows its receipt and can't be paid again.
+    // Sandbox payments can't be looked up, so there the return address is trusted.
+    if (link.state === 'paid' || (sandbox && status === 'success')) {
         return (
-            <Shell lang={l} t={t} query={`${linkQuery}&status=success`} data={data} paid>
+            <Shell lang={l} t={t} query={linkQuery + (sandbox ? '&status=success' : '')} data={data} paid paidAt={link.state === 'paid' ? link.paidAt : null}>
                 <svg className={styles.tick} viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
                     <circle cx="32" cy="32" r="32" fill="#e3f4ea" />
                     <path d="M20 33l8.5 8.5L45 25" fill="none" stroke="#1b7a43" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
@@ -136,6 +164,25 @@ export default async function PayPage({
                 <p className={styles.text}>{t.thanksBody}</p>
                 <p className={styles.ref}>{data.r}</p>
                 <Link href={l === 'en' ? '/' : `/${l}`} prefetch={false} className={styles.button}>{t.home}</Link>
+            </Shell>
+        );
+    }
+
+    // Sent back as successful, but not confirmed yet.
+    if (status === 'success') {
+        return (
+            <Shell lang={l} t={t} query={`${linkQuery}&status=success`} data={data}>
+                <PaymentCheck t={t} statusUrl={`/api/payment-status${linkQuery}`} whatsapp={whatsappUrl(data.r)} />
+            </Shell>
+        );
+    }
+
+    if (expired) {
+        return (
+            <Shell lang={l} t={t} query={linkQuery} data={data}>
+                <h2 className={styles.title}>{t.expiredTitle}</h2>
+                <p className={styles.text}>{t.expiredBody}</p>
+                <a href={whatsappUrl(data.r)} className={styles.button}>{t.whatsapp}</a>
             </Shell>
         );
     }
@@ -150,15 +197,7 @@ export default async function PayPage({
         );
     }
 
-    const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://mdinatours.com';
-    const back = `${origin}/${l}/pay${linkQuery}`;
-
-    let token: string;
-    try {
-        // Fresh token on every visit, so an old link never fails because a token expired.
-        ({ token } = await tokenize(data, `${back}&status=success`, `${back}&status=error`));
-    } catch (err) {
-        console.error('[youcanpay] tokenize error', err);
+    if (!payment) {
         return (
             <Shell lang={l} t={t} query={linkQuery} data={data}>
                 <h2 className={styles.title}>{t.startErrorTitle}</h2>
@@ -168,19 +207,19 @@ export default async function PayPage({
         );
     }
 
-    const { publicKey, sandbox } = getKeys();
     return (
         <Shell lang={l} t={t} query={linkQuery} data={data}>
             <h2 className={styles.title}>{t.formTitle}</h2>
             {sandbox && <p className={styles.test}>{t.test}</p>}
             <PayForm
-                token={token}
+                token={payment.token}
                 publicKey={publicKey || ''}
                 // YouCan Pay's form has no Spanish translation.
                 locale={l === 'es' ? 'en' : l}
                 amountLabel={formatAmount(data, l)}
                 t={t}
-                successHref={`/${l}/pay${linkQuery}&status=success`}
+                payHref={`/${l}/pay${linkQuery}`}
+                statusUrl={`/api/payment-status${linkQuery}&attempt=${attempt}`}
             />
             <p className={styles.accept}>
                 {t.termsBefore} <Link href={`/${l}/terms`} prefetch={false} target="_blank">{t.termsLink}</Link>.
